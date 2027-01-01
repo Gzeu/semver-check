@@ -13,5 +13,5 @@ try {
   process.exit(1);
 }
 const r = analyze(raw || '');
-console.log(asJson ? formatJson(r) : formatText(r));
+process.stdout.write(asJson ? formatJson(r) : formatText(r));
 if (strict && (r.items || []).some(f => f.level === 'high')) process.exit(1);
