@@ -9,7 +9,7 @@ let raw;
 try {
   raw = path === '-' ? fs.readFileSync(0, 'utf8') : fs.readFileSync(path, 'utf8');
 } catch (e) {
-  console.error(`Error reading file: ${e.message}`);
+  console.error(`Error reading file ${path === '-' ? 'from stdin' : path}: ${e.message}`);
   process.exit(1);
 }
 const r = analyze(raw || '');
